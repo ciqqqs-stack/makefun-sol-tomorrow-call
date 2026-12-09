@@ -33,6 +33,7 @@ def validate_entry(text: str) -> int:
 
 
 def main() -> None:
+    char_count = validate_entry(ENTRY_TEXT)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY_TEXT)
@@ -40,7 +41,7 @@ def main() -> None:
     with open(OUTPUT_PATH, "rb") as f:
         written = f.read()
     assert written == ENTRY_TEXT.encode("utf-8"), "written bytes differ from entry text"
-    print(f"Wrote {OUTPUT_PATH}: {len(ENTRY_TEXT)} characters")
+    print(f"Wrote {OUTPUT_PATH}: {char_count} characters")
 
 
 if __name__ == "__main__":
